@@ -1,0 +1,22 @@
+# 1) این import را کنار importهای ابتدای main.py اضافه کن:
+from .table_recognition import recognize_tables
+
+# 2) این endpoint را بعد از endpoint مربوط به /api/preprocess اضافه کن:
+@app.post("/api/tables")
+async def recognize_table_endpoint(file: UploadFile = File(...)):
+    allowed = {"image/png", "image/jpeg", "image/tiff", "image/bmp"}
+    if file.content_type not in allowed:
+        raise HTTPException(415, "فقط PNG، JPEG، TIFF و BMP پشتیبانی می‌شود.")
+
+    raw = await file.read()
+    if not raw:
+        raise HTTPException(400, "فایل تصویر خالی است.")
+    if len(raw) > 20 * 1024 * 1024:
+        raise HTTPException(413, "حداکثر حجم فایل ۲۰ مگابایت است.")
+
+    try:
+        return recognize_tables(raw)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(500, f"خطا در تشخیص جدول: {exc}") from exc

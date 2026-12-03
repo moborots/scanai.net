@@ -1,0 +1,9 @@
+MoboScanAI runtime targets
+==========================
+Python: 3.15.x (tested target: 3.15.2)
+.NET: 10.0
+WPF target framework: net10.0-windows
+
+Run check-prerequisites.ps1 before setup.
+If pip reports that a dependency has no compatible wheel for your Python build,
+install the latest stable package release or wait for its Python 3.15 wheel.

@@ -1,0 +1,10 @@
+<Application x:Class="MoboScanAI.Wpf.App"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ StartupUri="MainWindow.xaml">
+ <Application.Resources>
+  <SolidColorBrush x:Key="WindowBg" Color="#0B1220"/>
+  <SolidColorBrush x:Key="PanelBg" Color="#142136"/>
+  <SolidColorBrush x:Key="Accent" Color="#13B8A6"/>
+ </Application.Resources>
+</Application>

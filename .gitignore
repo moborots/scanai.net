@@ -1,0 +1,14 @@
+.vs/
+.vscode/
+bin/
+obj/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+*.log
+dist/
+build/
+.pytest_cache/
